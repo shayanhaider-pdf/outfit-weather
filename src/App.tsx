@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Layout } from './components/Layout'
+import { WardrobePanel } from './components/EditorialWardrobe'
 import { WeatherDisplay } from './components/WeatherDisplay'
 import { DevTests } from './components/DevTests'
 import { InstallButton } from './components/InstallButton'
@@ -348,6 +349,8 @@ function App() {
               nowOutfit={nowOutfit}
               weather={bgWeather ?? undefined}
             />
+
+            <WardrobePanel />
 
             {/* Development tests only - removed from production build */}
             <DevTests />
