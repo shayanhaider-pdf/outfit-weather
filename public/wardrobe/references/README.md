@@ -3,7 +3,6 @@
 These references have three distinct purposes. Do not mix them or treat a reference image as a personal wardrobe item.
 
 ## A. Original magazine and scrapbook inspiration (4 images)
-![Original fashion magazine collages](inspiration-preview.svg)
 
 1. Overlapping vintage magazine fashion photographs.
 2. Spiral notebook with individual cutouts and printed fashion imagery.
@@ -13,7 +12,6 @@ These references have three distinct purposes. Do not mix them or treat a refere
 Use these to study physical paper, rough edges, editorial rhythm, asymmetry and analog print. Do not reproduce the original models or garment designs.
 
 ## B. Model photos — outfit composition references (5 images)
-![Five full-figure editorial compositions](composition-preview.svg)
 
 1. Black tailored blazer, turtleneck, scarf and trousers.
 2. Sculptural black layered tailoring and boots.
@@ -24,7 +22,6 @@ Use these to study physical paper, rough edges, editorial rhythm, asymmetry and 
 **These are composition-only references.** Their role is to show the approximate full-figure shape the app should achieve by arranging independent garment cutouts. The generated wardrobe assets must never include a person, face, mannequin, body parts or a complete outfit. Do not copy model bodies, poses or appearances; use only placement, layering, scale relationships and editorial composition.
 
 ## C. Individual garment treatment references (4 images)
-![Garment treatment examples](garment-preview.svg)
 
 1. Waxed jacket and ringer T-shirt: paper texture, edge and print reference only.
 2. Leather jacket and ringer T-shirt: print texture and paper fragments only.
@@ -50,6 +47,10 @@ Build a model-free, human-shaped editorial paper-doll collage from independently
 
 This describes the target composition, not a completed virtual try-on feature. See the [canonical style specification](../../../prompts/ripped-editorial-wardrobe-v1.md).
 
-## Reference storage
+## Reference storage and raster quality requirements
 
-GitHub contains three compact, low-resolution thumbnail strips. Full-resolution WebP originals are provided in the separately exported archive, organized under inspiration/, composition/ and garment/. The thumbnails are not suitable as production garment assets. Source rights for original magazine screenshots have not been independently verified; keep them as internal art-direction inspiration rather than redistributing in a production application.
+The canonical reference library consists of the 13 original raster image files under `inspiration/`, `composition/` and `garment/`. Preserve the exact supplied WebP files, original pixel dimensions and alpha channels; do not convert to SVG, wrap rasters inside SVG, recreate them as vector drawings or replace with low-resolution contact sheets. The full-resolution files are currently in the separate repository-ready archive, pending binary upload to GitHub. Do not treat placeholders or thumbnail strips as canonical references.
+
+Production outfit rendering uses the actual approved garment PNGs (or alpha-preserving high-quality WebP derivatives), never SVG drawings or emoji when an appropriate garment image is available. Preserve source-resolution masters; responsive derivatives should be sized to the actual display at device pixel ratio (2x/3x where appropriate) and retain all paper fibers, print grain, original color and alpha. Keep the source image unmodified by layout transforms, use contain fitting, no stretching or background fill. The human-shaped composition must be built from positioned raster image elements with individual transforms and layer order. Do not flatten the outfit into a low-resolution screenshot.
+
+The original magazine screenshots are art-direction inspiration; source rights have not been independently verified. Do not bundle them as end-user production wardrobe assets.
