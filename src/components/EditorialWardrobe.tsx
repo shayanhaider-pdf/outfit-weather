@@ -143,9 +143,9 @@ function editorialPlacement(key:string, hasOuter:boolean, hasKnitwear:boolean, e
   if(cat==='footwear') return {x:27,y:85,w:47,h:14,z:5,angle:-1.6}
   if(cat==='headwear') return {x:33,y:1,w:34,h:17,z:9,angle:-2}
   if(cat==='scarves') return {x:32,y:17,w:36,h:35,z:8,angle:2.5}
-  if(cat==='outerwear') return {x:hasKnitwear?30:24,y:23,w:66,h:37,z:6,angle:2.5}
-  if(cat==='knitwear') return {x:hasOuter?4:20,y:22,w:hasOuter?62:60,h:35,z:4,angle:-2.5}
-  if(cat==='shirts'||cat==='t-shirts') return {x:hasOuter||hasKnitwear?4:18,y:19,w:hasOuter||hasKnitwear?58:64,h:37,z:3,angle:-3}
+  if(cat==='outerwear') return {x:hasKnitwear?25:24,y:20,w:66,h:42,z:6,angle:2.5}
+  if(cat==='knitwear') return {x:hasOuter?12:20,y:18,w:hasOuter?64:60,h:42,z:4,angle:-2.5}
+  if(cat==='shirts'||cat==='t-shirts') return {x:hasOuter||hasKnitwear?12:18,y:16,w:64,h:42,z:3,angle:-3}
   if(key==='🧤') return {x:1,y:49,w:26,h:19,z:9,angle:-3}
   return {x:78-extraIndex%2*4,y:33+Math.floor(extraIndex/2)*15+extraIndex%2*14,w:22,h:16,z:9,angle:2}
 }
