@@ -133,16 +133,50 @@ export function WardrobePanel(){
     {articles.length>0&&<div className="grid grid-cols-2 gap-3">{articles.map(article=><div key={article.id} className="min-w-0 border rounded p-2"><GarmentImage article={article} className="w-full h-28"/><p className="text-sm truncate">{article.name}</p><p className="text-xs opacity-70">{article.status==='approved'?'Editorial cutout':'Source • pending'}</p><button type="button" className="text-xs underline mt-1" onClick={()=>void writeArticle(article.id).catch(()=>setMessage('Could not remove article.'))}>Remove {article.name}</button></div>)}</div>}
   </section>
 }
+// Position independent photographic cutouts around an implied body. Never draw a
+// person beneath them or replace an approved raster asset with a vector garment.
+// Coordinates are percentages of a portrait canvas; images retain their aspect ratio.
+type Placement = { x:number; y:number; w:number; h:number; z:number; angle:number }
+function editorialPlacement(key:string, hasOuter:boolean, hasKnitwear:boolean, extraIndex:number):Placement {
+  const cat=slots[key]?.category
+  if(cat==='trousers'||cat==='shorts') return {x:25,y:43,w:49,h:cat==='shorts'?31:49,z:2,angle:1.4}
+  if(cat==='footwear') return {x:27,y:85,w:47,h:14,z:5,angle:-1.6}
+  if(cat==='headwear') return {x:33,y:1,w:34,h:17,z:9,angle:-2}
+  if(cat==='scarves') return {x:32,y:17,w:36,h:35,z:8,angle:2.5}
+  if(cat==='outerwear') return {x:hasKnitwear?30:24,y:23,w:66,h:37,z:6,angle:2.5}
+  if(cat==='knitwear') return {x:hasOuter?4:20,y:22,w:hasOuter?62:60,h:35,z:4,angle:-2.5}
+  if(cat==='shirts'||cat==='t-shirts') return {x:hasOuter||hasKnitwear?4:18,y:19,w:hasOuter||hasKnitwear?58:64,h:37,z:3,angle:-3}
+  if(key==='🧤') return {x:1,y:49,w:26,h:19,z:9,angle:-3}
+  return {x:78-extraIndex%2*4,y:33+Math.floor(extraIndex/2)*15+extraIndex%2*14,w:22,h:16,z:9,angle:2}
+}
 export function EditorialOutfit({emojis}:{emojis:string}){
   const {articles}=useArticles()
-  const tokens=Array.from(emojis.matchAll(/\p{Extended_Pictographic}\uFE0F?|[^\uFE0F]/gu),m=>m[0])
-  // Use exact user-confirmed recommendation type, never broad category substitution.
-  // If several items match, use the most recently approved; weather suitability is not inferred.
+  const tokens=Array.from(new Set(Array.from(emojis.matchAll(/\p{Extended_Pictographic}\uFE0F?/gu),m=>m[0].replace(/\uFE0F/g,''))))
+  const hasOuter=tokens.some(k=>slots[k]?.category==='outerwear')
+  const hasKnitwear=tokens.some(k=>slots[k]?.category==='knitwear')
   const used=new Set<string>()
-  return <span className="inline-flex flex-wrap items-center justify-center gap-1">{tokens.map((token,i)=>{
-    const key=token.replace(/\uFE0F/g,'')
+  let extras=0
+  const pieces=tokens.map((key,i)=>{
     const article=articles.find(a=>a.status==='approved'&&a.slot===key&&!used.has(a.id))
-    if(article){used.add(article.id);return <GarmentImage key={i} article={article} className="inline-block w-20 h-24 sm:w-24 sm:h-28 drop-shadow-sm transition-transform motion-safe:hover:scale-105"/>}
-    return <span key={i}>{token}</span>
-  })}</span>
+    if(article)used.add(article.id)
+    const extra=slots[key]?.category==='gloves-accessories'&&key!=='🧤'
+    const p=editorialPlacement(key,hasOuter,hasKnitwear,extra?extras++:0)
+    return {key,i,article,p,label:article?.name??slots[key]?.label??key}
+  })
+  if(!pieces.length)return null
+  return <div className="mx-auto w-full max-w-[340px] text-sm">
+    <div role="img" aria-label={pieces.map(p=>p.label+(p.article?'':' (suggested, no approved photo)')).join(', ')}
+      className="relative mx-auto w-full isolate" style={{aspectRatio:'3 / 4',maxHeight:440}}>
+      {pieces.map(({key,i,article,p,label})=><div key={i} aria-hidden="true"
+        className="absolute flex items-center justify-center"
+        style={{left:p.x+'%',top:p.y+'%',width:p.w+'%',height:p.h+'%',zIndex:p.z,transform:'rotate('+p.angle+'deg)'}}>
+        {article?<GarmentImage article={article} className="block h-full w-full object-contain drop-shadow-sm motion-safe:transition-transform motion-safe:hover:scale-[1.03]"/>
+          :<div className="flex flex-col items-center justify-center gap-1 text-center">
+            <span className="text-2xl sm:text-3xl leading-none">{key}</span>
+            <span className="text-[10px] leading-tight">{label}</span>
+          </div>}
+      </div>)}
+    </div>
+    <p className="mt-1 text-xs opacity-70">{pieces.some(p=>!p.article)?'Icons indicate suggested items without an approved photo.':'Outfit assembled from your wardrobe.'}</p>
+  </div>
 }
