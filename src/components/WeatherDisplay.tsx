@@ -1,3 +1,4 @@
+import { EditorialOutfit } from './EditorialWardrobe'
 import { useState, useEffect, useRef } from 'react'
 import { useWeather, type WeatherData } from '../hooks/useWeather'
 import { useAdaptiveTextColors } from '../hooks/useAdaptiveTextColors'
@@ -362,9 +363,9 @@ export function WeatherDisplay({ lat, lon, locationName, nowOutfit, weather: pas
             <div
               className="text-4xl mb-2"
               role="img"
-              aria-label={`Outfit items: ${nowOutfit.emojis}`}
+              aria-label={`Outfit items: $<EditorialOutfit emojis={nowOutfit.emojis} />`}
             >
-              {nowOutfit.emojis}
+              <EditorialOutfit emojis={nowOutfit.emojis} />
             </div>
             <p className={`text-base ${textColors.secondary}`}>
               {nowOutfit.oneLiner}
