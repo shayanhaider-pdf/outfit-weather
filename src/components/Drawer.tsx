@@ -1,3 +1,4 @@
+import { EditorialOutfit } from './EditorialWardrobe'
 import { useState, useRef, TouchEvent, useEffect, useCallback } from 'react'
 import { getFallbackOutfit, type OutfitRecommendation } from '../hooks/useOutfit'
 import { useSettings } from '../hooks/useSettings'
@@ -474,7 +475,7 @@ export function Drawer({ dayOutfits, activeDayIndex: controlledActiveDayIndex, o
                   role="img"
                   aria-label={`Outfit items: ${displayOutfit.emojis}`}
                 >
-                  {displayOutfit.emojis}
+                  <EditorialOutfit emojis={displayOutfit.emojis} />
                 </div>
 
                 {/* Friendly one-liner text - announced by screen reader */}
