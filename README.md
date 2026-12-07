@@ -64,6 +64,10 @@ outfit-weather/
 └── features.db      # Feature database (SQLite)
 ```
 
+## Editorial wardrobe
+
+The canonical [Ripped Editorial Wardrobe specification](prompts/ripped-editorial-wardrobe-v1.md) defines one transparent PNG per garment, faithful source details, ripped white magazine-paper edges, analog print character, and the planned image-generation pipeline. The wardrobe panel supports local original-photo storage and importing finished transparent PNGs. Approved images can replace matching recommendation emojis; missing images retain the emoji fallback. Automated image generation and fine-grained weather suitability are not yet connected.
+
 ## Development
 
 The development server runs on `http://localhost:5173`.
