@@ -363,7 +363,7 @@ export function WeatherDisplay({ lat, lon, locationName, nowOutfit, weather: pas
             <div
               className="text-4xl mb-2"
               role="img"
-              aria-label={`Outfit items: $<EditorialOutfit emojis={nowOutfit.emojis} />`}
+              aria-label={`Outfit items: ${nowOutfit.emojis}`}
             >
               <EditorialOutfit emojis={nowOutfit.emojis} />
             </div>
