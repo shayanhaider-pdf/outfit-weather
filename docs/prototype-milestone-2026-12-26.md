@@ -24,16 +24,19 @@ This is a checkpoint, not a redesign or production deployment. The existing Reac
 
 ## Prototype history
 
+[Open the archived standalone HTML versions and visual references](prototypes/2026-12-26/). Download an HTML file and open it locally; these are not the deployed PWA.
+
 | Milestone | What changed | Decision |
 |---|---|---|
 | Standalone editorial HTML | Independent photographs on a free-form draggable flat lay; reset arrangement. | Required interaction reference. |
+| V1 | Simple rule-based weather recommendations and four embedded garment photos. | Early proof of concept. |
 | V2 | Simulated weather controls, combinatorial solver, 29 adjustable garments, comfort feedback and four original assets. | Engine foundation. |
 | V3 | Refined attributes, expanded to 30 garments, added waterproof trouser test option, diagnostic counts, temporary imagery. | Test coverage improved; mandatory waterproof trousers and raw explanations rejected. |
 | V4 | Removed mandatory waterproof trousers in rain, added plain-language explanations, made garment rating scale understandable; used separate image cards for inspection. | Engine approved as a starting point; box layout rejected. |
 | V5 | Restored the draggable editorial collage, layers, reset, and retained positions. V4 solver unchanged. | Interaction approved. |
 | V6 | Exposed feasible generated matches in ranked order, arrows, horizontal swipe, counter, separate drag/browse modes and keyboard navigation. | Required integration baseline. |
 
-V2–V6 are standalone labs, not the current production weather app. The V6 solver picks a single eligible accessory per required role; it does not enumerate every possible accessory variant. Its ordinal ratings are synthetic test values rather than measured performance; its weather rules need real-world evaluation. In earlier work the six preset scenarios were executed in JavaScript for V4. Browser/touch interaction and exhaustive ranking verification were still outstanding. Preserve this distinction rather than describing V6 as fully validated.
+V1–V6 are standalone labs, not the current production weather app. The V6 solver picks a single eligible accessory per required role; it does not enumerate every possible accessory variant. Its ordinal ratings are synthetic test values rather than measured performance; its weather rules need real-world evaluation. In earlier work the six preset scenarios were executed in JavaScript for V4. On 26 December, the archived V4 and V6 solvers were compared across 87 cases: six presets, 80 additional varied weather cases, and one disabled-outerwear/no-match case. All passed: V6 retained all feasible generated matches, sorted by non-decreasing penalty, and the first outfit and its penalty matched V4. This verifies solver ranking for those cases, not real-world clothing suitability, exhaustive weather coverage, or browser/touch interactions. Live phone and desktop interaction checks remain outstanding. The archived V6 file retains the original internal V5 heading to preserve its bytes.
 
 ## Next steps (ordered)
 
