@@ -68,6 +68,12 @@ outfit-weather/
 
 The canonical [Ripped Editorial Wardrobe specification](prompts/ripped-editorial-wardrobe-v1.md) defines one transparent PNG per garment, faithful source details, ripped white magazine-paper edges, analog print character, and the planned image-generation pipeline. The wardrobe panel supports local original-photo storage and importing finished transparent PNGs. Approved images can replace matching recommendation emojis; missing images retain the emoji fallback. Automated image generation and fine-grained weather suitability are not yet connected.
 
+## Prototype milestone (26 December 2026)
+
+The latest HTML experiments establish **two required features for the end product**: a freely draggable editorial outfit canvas and the V6 weather engine with best-match-first ranked browsing of feasible alternatives. Both are prototypes, not yet integrated into the React app. Visual styling is intentionally deferred.
+
+See [product requirements, version history and next steps](docs/prototype-milestone-2026-12-26.md). The existing React app and editorial asset specification remain intact.
+
 ## Development
 
 The development server runs on `http://localhost:5173`.
