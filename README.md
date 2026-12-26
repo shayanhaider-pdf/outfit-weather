@@ -72,7 +72,12 @@ The canonical [Ripped Editorial Wardrobe specification](prompts/ripped-editorial
 
 The latest HTML experiments establish **two required features for the end product**: a freely draggable editorial outfit canvas and the V6 weather engine with best-match-first ranked browsing of feasible alternatives. Both are prototypes, not yet integrated into the React app. Visual styling is intentionally deferred.
 
-See [product requirements, version history and next steps](docs/prototype-milestone-2026-12-26.md). The existing React app and editorial asset specification remain intact.
+- [Original draggable editorial outfit demo](docs/prototypes/2026-12-26/editorial-outfit.html)
+- [Latest V6 engine and ranked outfit browser](docs/prototypes/2026-12-26/outfit-weather-lab-v6.html)
+- [Complete version archive and reference images](docs/prototypes/2026-12-26/README.md)
+- [Product requirements, version history and next steps](docs/prototype-milestone-2026-12-26.md)
+
+Download the standalone HTML files and open them locally to test. Run `node docs/prototypes/2026-12-26/verify-ranking.cjs` to repeat the 87-case solver ranking check. The existing React app and editorial asset specification remain intact.
 
 ## Development
 
